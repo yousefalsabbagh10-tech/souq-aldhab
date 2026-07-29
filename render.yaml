@@ -72,8 +72,9 @@ services:
     autoDeploy: true
     healthCheckPath: /health
 
-  - type: static
+  - type: web
     name: souq-aldhab-web
+    runtime: static
     plan: free
     rootDir: frontend
     buildCommand: npm ci && npm run build
