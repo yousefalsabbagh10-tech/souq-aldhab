@@ -1,0 +1,687 @@
+@import "tailwindcss";
+
+/* ─── RTL SUPPORT FOR TAILWIND v4 ────────────────────────────────── */
+@variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
+
+/* ─── EXPLICIT RTL UTILITY CLASSES (Always compiled) ───────────────── */
+.rtl-only {
+  direction: rtl;
+  text-align: right;
+}
+
+.ltr-only {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Only set direction on the root, let content inherit naturally */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Override tracking for RTL */
+[dir="rtl"] [class*="tracking-"] {
+  letter-spacing: normal !important;
+}
+
+/* Disable text-transform for Arabic — Arabic has no case distinction */
+[dir="rtl"] .uppercase {
+  text-transform: none !important;
+}
+
+/* Numbers and inputs stay LTR */
+[dir="rtl"] input[type="number"],
+[dir="rtl"] input[type="tel"],
+[dir="rtl"] .font-mono,
+[dir="rtl"] input[type="text"]:not([lang="ar"]) {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+/* Flex/Grid RTL fixes — only reverse explicit flex-row that need it */
+[dir="rtl"] .flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .grid {
+  direction: rtl;
+}
+
+/* Text alignment RTL overrides */
+[dir="rtl"] .text-left { text-align: right !important; }
+[dir="rtl"] .text-right { text-align: left !important; }
+[dir="rtl"] .text-start { text-align: right !important; }
+[dir="rtl"] .text-end { text-align: left !important; }
+
+/* Margin/Padding RTL fixes */
+[dir="rtl"] .ml-auto { margin-right: auto !important; margin-left: 0 !important; }
+[dir="rtl"] .mr-auto { margin-left: auto !important; margin-right: 0 !important; }
+
+/* Placeholders RTL */
+[dir="rtl"] input::placeholder,
+[dir="rtl"] textarea::placeholder {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Icon positioning in RTL inputs */
+[dir="rtl"] .vercel-input-icon {
+  right: auto !important;
+  left: 1rem !important;
+}
+
+/* Float RTL fixes */
+[dir="rtl"] .float-left { float: right !important; }
+[dir="rtl"] .float-right { float: left !important; }
+
+/* Space/Divide RTL */
+[dir="rtl"] .space-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 1 !important;
+}
+[dir="rtl"] .divide-x-reverse > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-x-reverse: 1 !important;
+}
+
+/* ─── CAIRO ARABIC FONT (Self-hosted) ─────────────────────────────── */
+@font-face { font-family:'Cairo'; font-style:normal; font-weight:300; font-display:swap; src:local('Cairo Light'),local('Cairo-Light'),url('/fonts/Cairo-300.ttf') format('truetype'); }
+@font-face { font-family:'Cairo'; font-style:normal; font-weight:400; font-display:swap; src:local('Cairo Regular'),local('Cairo-Regular'),url('/fonts/Cairo-400.ttf') format('truetype'); }
+@font-face { font-family:'Cairo'; font-style:normal; font-weight:500; font-display:swap; src:local('Cairo Medium'),local('Cairo-Medium'),url('/fonts/Cairo-500.ttf') format('truetype'); }
+@font-face { font-family:'Cairo'; font-style:normal; font-weight:600; font-display:swap; src:local('Cairo SemiBold'),local('Cairo-SemiBold'),url('/fonts/Cairo-600.ttf') format('truetype'); }
+@font-face { font-family:'Cairo'; font-style:normal; font-weight:700; font-display:swap; src:local('Cairo Bold'),local('Cairo-Bold'),url('/fonts/Cairo-700.ttf') format('truetype'); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   SOUQ ALDHAB — GOLD MARKET INTELLIGENCE DESIGN SYSTEM v2
+   Redesigned for elegance, readability, and visual comfort
+    
+   DARK MODE  → Royal Obsidian with Luminous Antique Gold
+   LIGHT MODE → Warm Parchment with Burnished Gold
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── LIGHT MODE (Default) ──────────────────────────────────────── */
+:root {
+  /* Brand Gold — refined, elegant */
+  --gold:          #a67c3e;
+  --gold-bright:   #c4954a;
+  --gold-light:    #d4a95c;
+  --gold-dim:      rgba(166, 124, 62, 0.14);
+  --gold-glow:     rgba(166, 124, 62, 0.08);
+  --gold-warm:     rgba(166, 124, 62, 0.04);
+
+  /* Backgrounds — warm, premium feel */
+  --bg-page:       #f7f3ee;
+  --bg-sidebar:    #efeae3;
+  --bg-card:       #fcfaf7;
+  --bg-card-hover: #f5f0ea;
+  --bg-input:      #fefcfa;
+  --bg-header:     rgba(247, 243, 238, 0.90);
+  --bg-inset:      #eae3da;
+
+  /* Text — warm charcoal, easy on eyes */
+  --text-primary:  #1e1812;
+  --text-secondary:#5f5240;
+  --text-muted:    #988b7a;
+  --text-on-gold:  #fefcf9;
+
+  /* Borders — subtle and refined */
+  --border:        rgba(166, 124, 62, 0.12);
+  --border-strong: rgba(166, 124, 62, 0.28);
+  --border-input:  rgba(166, 124, 62, 0.18);
+
+  /* Backdrop */
+  --backdrop:      rgba(0, 0, 0, 0.65);
+
+  /* Shadows — warm, dimensional, premium */
+  --shadow-sm:     0 1px 3px rgba(30, 24, 18, 0.06), 0 1px 2px rgba(30, 24, 18, 0.04);
+  --shadow-md:     0 4px 12px rgba(30, 24, 18, 0.06), 0 8px 24px rgba(30, 24, 18, 0.04);
+  --shadow-lg:     0 8px 24px rgba(30, 24, 18, 0.08), 0 16px 48px rgba(30, 24, 18, 0.06);
+  --shadow-card:   0 0 0 1px rgba(166, 124, 62, 0.06), 0 4px 12px rgba(30, 24, 18, 0.05), 0 12px 32px rgba(30, 24, 18, 0.04);
+  --shadow-card-hover: 0 0 0 1px rgba(166, 124, 62, 0.12), 0 8px 24px rgba(30, 24, 18, 0.07), 0 20px 48px rgba(30, 24, 18, 0.05);
+
+  /* Status Colors — refined */
+  --red:           #c2493e;
+  --red-bg:        rgba(194, 73, 62, 0.08);
+  --red-glow:      rgba(194, 73, 62, 0.04);
+  --red-border:    rgba(194, 73, 62, 0.25);
+  --emerald:       #1e7a52;
+  --emerald-bg:    rgba(30, 122, 82, 0.08);
+  --emerald-glow:  rgba(30, 122, 82, 0.04);
+  --emerald-border: rgba(30, 122, 82, 0.25);
+  --amber:         #9e6f1a;
+  --amber-bg:      rgba(158, 111, 26, 0.08);
+  --amber-border:  rgba(158, 111, 26, 0.25);
+  --blue:          #3b7ca3;
+  --blue-bg:       rgba(59, 124, 163, 0.08);
+
+  /* Aliases */
+  --brand-gold:    var(--gold);
+  --brand-dark:    var(--bg-sidebar);
+  --brand-black:   var(--bg-page);
+  --bg-app:        var(--bg-page);
+  --text-tertiary: var(--text-muted);
+  --card-bg:       var(--bg-card);
+  --card-hover-bg: var(--bg-card-hover);
+  --btn-secondary-bg:   var(--bg-card);
+  --btn-secondary-text: var(--gold);
+  --shadow-vercel-var:       var(--shadow-card);
+  --shadow-vercel-hover-var: var(--shadow-card-hover);
+}
+
+/* ─── DARK MODE ──────────────────────────────────────────────────── */
+.dark {
+  /* Gold — luminous, royal */
+  --gold:          #dbb868;
+  --gold-bright:   #e8c77e;
+  --gold-light:    #f0d698;
+  --gold-dim:      rgba(219, 184, 104, 0.15);
+  --gold-glow:     rgba(219, 184, 104, 0.08);
+  --gold-warm:     rgba(219, 184, 104, 0.03);
+
+  /* Backgrounds — deep warm obsidian */
+  --bg-page:       #0c0b09;
+  --bg-sidebar:    #141210;
+  --bg-card:       #181614;
+  --bg-card-hover: #1f1c18;
+  --bg-input:      #100e0c;
+  --bg-header:     rgba(12, 11, 9, 0.92);
+  --bg-inset:      #1a1714;
+
+  /* Text — warm, luminous */
+  --text-primary:  #f0eadf;
+  --text-secondary:#bba991;
+  --text-muted:    #7d7260;
+  --text-on-gold:  #0f0d0a;
+
+  /* Borders — warm gold tint */
+  --border:        rgba(219, 184, 104, 0.10);
+  --border-strong: rgba(219, 184, 104, 0.25);
+  --border-input:  rgba(219, 184, 104, 0.15);
+
+  /* Backdrop */
+  --backdrop:      rgba(0, 0, 0, 0.8);
+
+  /* Shadows — deep, rich, dimensional */
+  --shadow-sm:     0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md:     0 4px 12px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg:     0 8px 24px rgba(0, 0, 0, 0.6), 0 16px 48px rgba(0, 0, 0, 0.5);
+  --shadow-card:   0 0 0 1px rgba(219, 184, 104, 0.06), 0 4px 12px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 0 0 1px rgba(219, 184, 104, 0.12), 0 8px 24px rgba(0, 0, 0, 0.55), 0 20px 48px rgba(0, 0, 0, 0.45);
+
+  /* Status Colors — glowing, vibrant */
+  --red:           #e88572;
+  --red-bg:        rgba(232, 133, 114, 0.10);
+  --red-glow:      rgba(232, 133, 114, 0.04);
+  --red-border:    rgba(232, 133, 114, 0.30);
+  --emerald:       #66cb94;
+  --emerald-bg:    rgba(102, 203, 148, 0.10);
+  --emerald-glow:  rgba(102, 203, 148, 0.04);
+  --emerald-border: rgba(102, 203, 148, 0.30);
+  --amber:         #e0b554;
+  --amber-bg:      rgba(224, 181, 84, 0.10);
+  --amber-border:  rgba(224, 181, 84, 0.30);
+  --blue:          #5a9bc4;
+  --blue-bg:       rgba(90, 155, 196, 0.10);
+
+  /* Aliases */
+  --brand-gold:    var(--gold);
+  --brand-dark:    var(--bg-sidebar);
+  --brand-black:   var(--bg-page);
+  --bg-app:        var(--bg-page);
+  --text-tertiary: var(--text-muted);
+  --card-bg:       var(--bg-card);
+  --card-hover-bg: var(--bg-card-hover);
+  --btn-secondary-bg:   var(--bg-card);
+  --btn-secondary-text: var(--gold);
+  --shadow-vercel-var:       var(--shadow-card);
+  --shadow-vercel-hover-var: var(--shadow-card-hover);
+}
+
+/* ─── TAILWIND TOKEN REGISTRATION ────────────────────────────────── */
+@theme {
+  --color-brand-gold:  var(--gold);
+  --color-brand-dark:  var(--bg-sidebar);
+  --color-brand-black: var(--bg-page);
+  --font-arabic:       "Cairo", "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Sakkal Majalla", "Traditional Arabic", "Tahoma", "Segoe UI", "Arial", sans-serif;
+  --font-latin:        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", "Arial", sans-serif;
+  --shadow-vercel:     var(--shadow-card);
+  --shadow-vercel-hover: var(--shadow-card-hover);
+}
+
+/* ─── BASE STYLES ────────────────────────────────────────────────── */
+@layer base {
+  html {
+    transition: background-color 0.5s ease, color 0.5s ease;
+    /* Enable subpixel antialiasing for better text rendering */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Explicit RTL direction */
+    direction: rtl;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-arabic);
+    /* Arabic ligatures — only enable standard features, NOT isol */
+    font-feature-settings: "liga" 1, "rlig" 1, "calt" 1, "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Optimize text rendering for legibility (enables Arabic ligatures) */
+    text-rendering: optimizeLegibility;
+    line-height: 1.75;
+    /* Remove letter-spacing for Arabic - it breaks cursive connections */
+    letter-spacing: normal;
+    @apply antialiased;
+    /* Explicit RTL direction for body */
+    direction: rtl;
+    text-align: right;
+  }
+
+  /* Force Latin/English text to use Inter with proper letter-spacing */
+  [lang="en"], .font-latin, .font-mono,
+  input[type="email"], input[type="text"] {
+    font-family: var(--font-latin);
+    font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+    letter-spacing: normal;
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* Arabic text: let the browser handle shaping naturally via dir="rtl" */
+  :where([dir="rtl"], [dir="rtl"] *) {
+    letter-spacing: normal !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* Override any tracking utilities for RTL content */
+  [dir="rtl"] [class*="tracking-"] {
+    letter-spacing: normal !important;
+  }
+
+  /* Fix flex-col in RTL */
+  [dir="rtl"] .flex-col {
+    flex-direction: column;
+  }
+
+  ::selection {
+    background-color: var(--gold-dim);
+    color: var(--gold-bright);
+  }
+
+  /* Responsive minimum font sizes for mobile readability */
+  .text-xs {
+    font-size: 0.85rem;
+  }
+
+  [class*="text-[7px]"] {
+    font-size: 0.75rem !important;
+    line-height: 1.5;
+  }
+
+  [class*="text-[8px]"] {
+    font-size: 0.8rem !important;
+    line-height: 1.5;
+  }
+
+  [class*="text-[9px]"] {
+    font-size: 0.85rem !important;
+    line-height: 1.55;
+  }
+
+  [class*="text-[10px]"] {
+    font-size: 0.9rem !important;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: normal;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Prevent text fragmentation on mobile */
+  * {
+    -webkit-hyphens: none;
+    hyphens: none;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+
+  /* Ensure proper text wrapping for Arabic */
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] div,
+  [dir="rtl"] label,
+  [dir="rtl"] button,
+  [dir="rtl"] a,
+  [dir="rtl"] li {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ─── COMPONENT SYSTEM ───────────────────────────────────────────── */
+@layer components {
+
+  /* CARDS ---------------------------------------------------------- */
+  .vercel-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    @apply rounded-2xl transition-all duration-500 ease-out relative overflow-hidden;
+  }
+
+  .vercel-card:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-3px);
+  }
+
+  /* BUTTONS -------------------------------------------------------- */
+  .vercel-button-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: var(--text-on-gold);
+    border: none;
+    @apply px-7 py-3 rounded-xl font-black text-xs uppercase tracking-[0.15em]
+           transition-all duration-300 active:scale-[0.96]
+           flex items-center justify-center gap-2.5;
+    box-shadow: 0 2px 12px var(--gold-dim), 0 1px 2px rgba(0,0,0,0.10);
+  }
+
+  .vercel-button-primary:hover {
+    filter: brightness(1.08) saturate(1.1);
+    box-shadow: 0 6px 24px var(--gold-dim), 0 2px 4px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+  }
+
+  /* Fix: meta-label inside primary button must use white text */
+  .vercel-button-primary.meta-label,
+  .vercel-button-primary .meta-label {
+    color: var(--text-on-gold) !important;
+  }
+
+  .vercel-button-secondary {
+    background-color: var(--bg-card);
+    color: var(--gold);
+    border: 1px solid var(--border);
+    @apply px-7 py-3 rounded-xl font-black text-xs uppercase tracking-[0.15em]
+           transition-all duration-300 active:scale-[0.96]
+           flex items-center justify-center gap-2.5;
+  }
+
+  .vercel-button-secondary:hover {
+    border-color: var(--border-strong);
+    background-color: var(--gold-glow);
+    color: var(--gold-bright);
+    transform: translateY(-1px);
+  }
+
+  /* Fix: meta-label inside secondary button must use gold text */
+  .vercel-button-secondary.meta-label,
+  .vercel-button-secondary .meta-label {
+    color: var(--gold) !important;
+  }
+
+  .vercel-button-ghost {
+    color: var(--text-muted);
+    @apply px-5 py-2.5 rounded-xl transition-all duration-300 font-bold text-xs;
+  }
+
+  .vercel-button-ghost:hover {
+    color: var(--gold);
+    background-color: var(--gold-glow);
+    transform: translateY(-1px);
+  }
+
+  /* INPUTS --------------------------------------------------------- */
+  .vercel-input {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-input);
+    color: var(--text-primary);
+    @apply rounded-xl px-4 py-3.5 text-sm font-medium transition-all duration-300;
+    outline: none;
+  }
+
+  .vercel-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .vercel-input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-dim), 0 2px 8px var(--gold-glow);
+  }
+
+  .vercel-input:hover:not(:focus) {
+    border-color: var(--border-strong);
+  }
+
+  .vercel-input-group  { @apply relative flex items-center; }
+  .vercel-input-icon   { @apply absolute right-4 text-sm; color: var(--text-muted); }
+
+  .vercel-label {
+    @apply text-xs font-black uppercase tracking-[0.15em] mb-2.5 block;
+    color: var(--text-secondary);
+  }
+
+  /* GLASS PANEL ---------------------------------------------------- */
+  .glass-panel {
+    background-color: var(--bg-header);
+    border: 1px solid var(--border);
+    @apply backdrop-blur-2xl rounded-2xl;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* BADGES --------------------------------------------------------- */
+  .vercel-badge {
+    @apply px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.15em] border transition-all duration-300;
+  }
+
+  .vercel-badge-gold {
+    background-color: var(--gold-glow);
+    color: var(--gold);
+    border-color: var(--border);
+  }
+
+  .vercel-badge-red {
+    background-color: var(--red-bg);
+    color: var(--red);
+    border-color: var(--red-bg);
+  }
+
+  .vercel-badge-emerald {
+    background-color: var(--emerald-bg);
+    color: var(--emerald);
+    border-color: var(--emerald-bg);
+  }
+
+  /* NAVIGATION ----------------------------------------------------- */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm transition-all;
+    color: var(--text-secondary);
+  }
+
+  .nav-link:hover {
+    color: var(--gold);
+    background-color: var(--gold-glow);
+  }
+
+  .nav-link-active {
+    color: var(--gold);
+    background-color: var(--gold-dim);
+    box-shadow: inset 0 1px 2px var(--gold-glow);
+  }
+
+  .sidebar-link-active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: var(--text-on-gold);
+    box-shadow: 0 4px 16px var(--gold-dim);
+  }
+
+  /* GRID HELPERS --------------------------------------------------- */
+  .police-grid {
+    background-image: radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .bento-grid    { @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6; }
+  .section-header { @apply flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10; }
+
+  .section-title {
+    color: var(--text-primary);
+    @apply text-4xl font-black tracking-tighter;
+  }
+
+  .section-subtitle {
+    color: var(--text-muted);
+    @apply text-xs font-black uppercase tracking-[0.3em] mt-2;
+  }
+
+  .panel-title {
+    color: var(--text-primary);
+    @apply text-2xl font-black tracking-tight leading-none;
+  }
+
+  .panel-subtitle {
+    color: var(--gold);
+    @apply text-xs font-black opacity-40 uppercase tracking-widest mt-2;
+  }
+
+  .table-head {
+    @apply bg-[var(--gold-glow)] border-b text-sm font-black uppercase tracking-[0.2em] opacity-90;
+  }
+
+  .table-row {
+    @apply hover:bg-[var(--gold-glow)] transition-all cursor-default;
+  }
+
+  .meta-label {
+    @apply text-xs font-black leading-relaxed;
+    color: var(--text-secondary);
+  }
+
+  .meta-label-en {
+    @apply text-xs font-black uppercase tracking-[0.2em];
+    color: var(--text-secondary);
+  }
+
+  .muted {
+    color: var(--text-secondary);
+  }
+
+  .action-group {
+    @apply flex flex-wrap justify-end gap-2 items-center;
+  }
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────── */
+::-webkit-scrollbar           { width: 6px; height: 6px; }
+::-webkit-scrollbar-track     { background: transparent; }
+::-webkit-scrollbar-thumb     { background: var(--border-strong); border-radius: 100px; border: 1px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+
+/* ─── GRADIENT TEXT ──────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(to bottom right, var(--text-primary) 30%, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── GLOBAL LIGHT-MODE TEXT OVERRIDES ───────────────────────────── */
+html:not(.dark) {
+  & .text-white,
+  & .text-zinc-50,
+  & .text-zinc-100,
+  & .text-zinc-200,
+  & .text-zinc-300 {
+    color: var(--text-primary) !important;
+  }
+
+  & .text-zinc-400,
+  & .text-zinc-500 {
+    color: var(--text-secondary) !important;
+  }
+
+  & .text-zinc-600,
+  & .text-zinc-700 {
+    color: var(--text-muted) !important;
+  }
+
+  & table tbody,
+  & table tbody tr {
+    background-color: var(--bg-card);
+  }
+}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────────────── */
+@keyframes pulse-gold {
+  0%, 100% { opacity: 0.12; }
+  50%       { opacity: 0.25; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-pulse-gold { animation: pulse-gold 4s infinite ease-in-out; }
+.fade-in-up         { animation: fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ─── ACCESSIBILITY: Focus Visible ─────────────────────────────────── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-dim), 0 0 0 5px var(--gold);
+}
+
+.vercel-button-primary:focus-visible,
+.vercel-button-secondary:focus-visible,
+.vercel-button-ghost:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-dim), 0 0 0 5px var(--gold);
+}
+
+.SidebarLink:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-dim), 0 0 0 5px var(--gold);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--gold-dim), 0 0 0 5px var(--gold);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: var(--border-strong);
+    --border-input: var(--border-strong);
+    --text-muted: var(--text-secondary);
+  }
+}

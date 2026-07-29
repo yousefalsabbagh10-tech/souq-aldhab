@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "سوق الذهب",
+    "slug": "souq-aldhab-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "souqaldhab",
+    "jsEngine": "hermes",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#0b0906"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "يحتاج التطبيق إلى الكاميرا لتصوير الهوية وقطع الذهب.",
+        "NSPhotoLibraryUsageDescription": "يحتاج التطبيق إلى المعرض لرفع صور الهوية وقطع الذهب."
+      }
+    },
+    "android": {
+      "package": "com.souqaldhab.security",
+      "usesCleartextTraffic": true,
+      "permissions": [
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES",
+        "INTERNET"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#0b0906"
+      }
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "souq-aldhab-local"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-multipart
+paddleocr
+paddlepaddle
+opencv-python-headless
+numpy
+pillow
+imagehash
+rapidfuzz
+python-dotenv
+phonenumbers

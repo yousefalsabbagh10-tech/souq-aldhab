@@ -1,0 +1,37 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4a95c;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#a67c3e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b6914;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1812;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0c0b09;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- خلفية داكنة مع تدرج ذهبي -->
+  <rect width="512" height="512" rx="80" fill="url(#bgGradient)"/>
+  
+  <!-- دائرة ذهبية خارجية -->
+  <circle cx="256" cy="256" r="220" fill="none" stroke="url(#goldGradient)" stroke-width="8" opacity="0.3"/>
+  
+  <!-- درع مركزي -->
+  <path d="M256 80 C160 80 80 160 80 256 C80 340 160 432 256 432 C352 432 432 340 432 256 C432 160 352 80 256 80 Z" 
+        fill="url(#goldGradient)" 
+        filter="drop-shadow(0 8px 24px rgba(166,124,62,0.4))"/>
+  
+  <!-- درع داخلي داكن -->
+  <path d="M256 110 C185 110 126 170 126 256 C126 330 185 406 256 406 C327 406 386 330 386 256 C386 170 327 110 256 110 Z" 
+        fill="#0c0b09"/>
+  
+  <!-- نجمة ذهبية في المنتصف -->
+  <polygon points="256,150 270,190 315,195 280,225 288,270 256,245 224,270 232,225 197,195 242,190" 
+           fill="url(#goldGradient)" 
+           filter="drop-shadow(0 4px 12px rgba(212,169,92,0.6))"/>
+  
+  <!-- نص "سوق الذهب" أسفل الدرع -->
+  <text x="256" y="400" font-family="Cairo, Arial, sans-serif" font-size="28" font-weight="bold" 
+        fill="url(#goldGradient)" text-anchor="middle" letter-spacing="2">سوق الذهب</text>
+</svg>

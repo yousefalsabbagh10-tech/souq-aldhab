@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: souq-aldhab-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: souq_aldhab
+      MYSQL_USER: souq_user
+      MYSQL_PASSWORD: souq_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - souq-network
+
+  # Laravel Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: souq-aldhab-backend
+    environment:
+      APP_NAME: "سوق الذهب - مخفر حماة"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8003
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: souq_aldhab
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      SANCTUM_STATEFUL_DOMAINS: "localhost:3002,127.0.0.1:3002,localhost:5173"
+    ports:
+      - "8003:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+    networks:
+      - souq-network
+    command: >
+      sh -c "composer install &&
+             php artisan migrate:fresh --seed &&
+             php artisan serve --host=0.0.0.0 --port=8000"
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: souq-aldhab-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - souq-network
+
+volumes:
+  mysql_data:
+
+networks:
+  souq-network:
+    driver: bridge

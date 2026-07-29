@@ -1,0 +1,94 @@
+services:
+  - type: web
+    name: souq-aldhab-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_NAME
+        value: "سوق الذهب"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        value: https://souq-aldhab-api.onrender.com
+      - key: FRONTEND_URL
+        value: https://souq-aldhab-web.onrender.com
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: info
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: souq-aldhab-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: souq-aldhab-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: souq-aldhab-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: souq-aldhab-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: souq-aldhab-db
+          property: password
+      - key: CACHE_STORE
+        value: file
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: SESSION_DRIVER
+        value: file
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      - key: SANCTUM_STATEFUL_DOMAINS
+        value: souq-aldhab-web.onrender.com
+      - key: OCR_SERVICE_URL
+        value: https://souq-aldhab-ocr.onrender.com
+      - key: RUN_MIGRATIONS
+        value: "true"
+
+  - type: web
+    name: souq-aldhab-ocr
+    runtime: docker
+    plan: free
+    rootDir: ocr-service
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /health
+
+  - type: static
+    name: souq-aldhab-web
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    publishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_URL
+        value: https://souq-aldhab-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+
+databases:
+  - name: souq-aldhab-db
+    databaseName: souq_aldhab
+    user: souq_aldhab_user
+    plan: free

@@ -1,0 +1,9 @@
+node_modules/
+.expo/
+dist/
+build-output/
+android/local.properties
+android/app/build/
+ios/
+*.apk
+*.aab
