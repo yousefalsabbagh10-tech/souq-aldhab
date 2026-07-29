@@ -62,6 +62,8 @@ services:
         value: https://souq-aldhab-ocr.onrender.com
       - key: RUN_MIGRATIONS
         value: "true"
+      - key: RUN_SEEDERS
+        value: "true"
 
   - type: web
     name: souq-aldhab-ocr
