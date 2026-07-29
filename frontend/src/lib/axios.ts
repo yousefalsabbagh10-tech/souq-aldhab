@@ -1,8 +1,15 @@
 import axios from 'axios';
 import { useAuthStore } from '../store/useAuthStore';
 
+const productionApiUrl = 'https://souq-aldhab-api.onrender.com';
+const configuredApiUrl = import.meta.env.VITE_API_URL || '';
+const isLocalApiUrl = configuredApiUrl.includes('localhost') || configuredApiUrl.includes('127.0.0.1');
+const apiBaseUrl = import.meta.env.PROD && isLocalApiUrl
+  ? productionApiUrl
+  : configuredApiUrl || (import.meta.env.PROD ? productionApiUrl : '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '',
+  baseURL: apiBaseUrl,
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
