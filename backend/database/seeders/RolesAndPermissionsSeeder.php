@@ -76,7 +76,7 @@ class RolesAndPermissionsSeeder extends Seeder
         // ── Default Users ────────────────────────────────────────────
 
         // Admin
-        $admin = User::firstOrCreate(
+        $admin = User::updateOrCreate(
             ['email' => 'admin@souq-aldhab.sy'],
             [
                 'name'     => 'المشرف الأمني',
@@ -86,7 +86,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $admin->assignRole('supervisor');
 
         // Police user
-        $officer = User::firstOrCreate(
+        $officer = User::updateOrCreate(
             ['email' => 'officer@souq-aldhab.sy'],
             [
                 'name'     => 'عنصر الشرطة',
@@ -96,7 +96,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $officer->assignRole('police');
 
         // Operational shop owner account
-        $shopUser = User::firstOrCreate(
+        $shopUser = User::updateOrCreate(
             ['email' => 'shop@souq-aldhab.sy'],
             [
                 'name'     => 'صاحب محل الذهب',
