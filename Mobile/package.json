@@ -11,6 +11,7 @@
     "apk": "eas build --platform android --profile apk"
   },
   "dependencies": {
+    "@expo/metro-runtime": "~3.2.3",
     "axios": "^1.6.8",
     "expo": "~51.0.0",
     "expo-camera": "~15.0.9",
@@ -19,7 +20,9 @@
     "expo-status-bar": "~1.12.1",
     "lucide-react-native": "^0.378.0",
     "react": "18.2.0",
-    "react-native": "0.74.5"
+    "react-dom": "18.2.0",
+    "react-native": "0.74.5",
+    "react-native-web": "~0.19.10"
   },
   "devDependencies": {
     "@types/react": "~18.2.79",
